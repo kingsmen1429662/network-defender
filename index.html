@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090713" />
+  <title>Network Defender | Optimum</title>
+</head>
+<body>
+  <div id="app">
+    <div id="loading">INITIALIZING NETWORK DEFENSE GRID…</div>
+    <header class="topbar">
+      <div class="brand"><img class="brand-logo" src="%BASE_URL%optimum-logo.webp" alt="Optimum logo" /><div><strong>NETWORK DEFENDER</strong><small>OPTIMUM NETWORK SIMULATION</small></div></div>
+      <div class="wave-box"><span>WAVE</span><strong id="wave">01 / 07</strong><small id="waveState">PREPARE DEFENSE</small></div>
+      <div class="stats">
+        <div><small>NETWORK INTEGRITY</small><strong id="integrity">100%</strong></div>
+        <div><small>ACTIVE NODES</small><strong id="nodes">04</strong></div>
+        <div><small>VALIDATORS</small><strong id="validators">01</strong></div>
+        <div><small>CREDITS</small><strong id="credits">450</strong></div>
+      </div>
+    </header>
+
+    <aside class="left-panel panel">
+      <div class="panel-heading"><span>DEFENSE GRID</span><small>BUILD / DEPLOY</small></div>
+      <button class="build active" data-build="node"><span class="build-icon">◇</span><span><b>Network Node</b><small>Extend network coverage</small></span><em>100</em></button>
+      <button class="build" data-build="validator"><span class="build-icon">⬡</span><span><b>Validator</b><small>Protect consensus layer</small></span><em>200</em></button>
+      <button class="build" data-build="firewall"><span class="build-icon">▥</span><span><b>Firewall</b><small>Damage hostile units</small></span><em>150</em></button>
+      <button class="build" data-build="relay"><span class="build-icon">⌁</span><span><b>Propagation Relay</b><small>Improve network response</small></span><em>175</em></button>
+      <button class="build" data-build="repair"><span class="build-icon">✚</span><span><b>Recovery Station</b><small>Repair nearby structures</small><em>125</em></button>
+      <div class="panel-tip"><b>TACTICAL NOTE</b><p>Keep structures linked to the central hub. Isolated defenses cannot contribute to network integrity.</p></div>
+      <button id="cancelBuild" class="subtle-button">CANCEL PLACEMENT <kbd>ESC</kbd></button>
+    </aside>
+
+    <aside class="right-panel panel">
+      <div class="panel-heading"><span>NETWORK TELEMETRY</span><small>LIVE SIM</small></div>
+      <div class="telemetry"><div class="telemetry-label">SIMULATED LATENCY <b id="latency">42 ms</b></div><div class="meter"><i id="latencyBar"></i></div></div>
+      <div class="telemetry"><div class="telemetry-label">CONNECTIVITY <b id="connectivity">100%</b></div><div class="meter"><i id="connectivityBar"></i></div></div>
+      <div class="telemetry"><div class="telemetry-label">THREAT LEVEL <b id="threat">LOW</b></div><div class="meter threat-meter"><i id="threatBar"></i></div></div>
+      <div class="divider"></div>
+      <div class="panel-heading"><span>SELECTED STRUCTURE</span><small id="selectedType">NONE</small></div>
+      <div id="selectedInfo" class="selected-info">Select a structure on the battlefield to inspect its status and upgrades.</div>
+      <button id="upgradeBtn" class="action-button" disabled>UPGRADE STRUCTURE · 120</button>
+      <button id="repairBtn" class="subtle-button" disabled>REPAIR · 50</button>
+      <div class="panel-tip"><b>FIELD INTEL</b><p id="intel">Enemy signatures detected beyond the perimeter. Deploy defenses before starting the next wave.</p></div>
+    </aside>
+
+    <footer class="bottom-bar">
+      <div class="ability"><button id="shieldAbility" title="Network Shield">⬡</button><span>NETWORK SHIELD<small id="shieldCooldown">READY</small></span></div>
+      <div class="ability"><button id="recoveryAbility" title="RLNC Recovery">⟳</button><span>RLNC RECOVERY<small id="recoveryCooldown">READY</small></span></div>
+      <div class="ability"><button id="boostAbility" title="Emergency Boost">ϟ</button><span>EMERGENCY BOOST<small id="boostCooldown">READY</small></span></div>
+      <div class="bottom-spacer"></div>
+      <div class="creator-credit">MADE BY <strong>PIXELREY</strong></div><div class="creator-credit">MADE BY <strong>PIXELREY</strong></div><div class="score"><small>DEFENSE SCORE</small><strong id="score">000000</strong></div>
+      <button id="waveButton" class="launch-button">START WAVE <span>▶</span></button>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+    <div id="modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-kicker">OPTIMUM NETWORK DEFENDER // SYSTEM REPORT</div>
+        <h1 id="modalTitle">NETWORK UNDER ATTACK</h1>
+        <p id="modalText"></p>
+        <div class="modal-stats" id="modalStats"></div>
+        <button id="modalButton" class="launch-button">CONTINUE <span>→</span></button>
+      </div>
+    </div>
+    <div class="crosshair-note">CLICK A TILE TO DEPLOY · CLICK A STRUCTURE TO INSPECT · DRAG TO ROTATE <span>· MADE BY PIXELREY</span></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
